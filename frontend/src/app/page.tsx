@@ -1,3 +1,13 @@
-export default function Home() {
-  return <h1 className="text-3xl font-bold text-blue-600">Job Atlas</h1>;
+import { Suspense } from "react";
+import VacanciesList from "./components/jobs/VacanciesList";
+
+export default function VacanciesPage() {
+  return (
+    <div>
+      <h1>Вакансии</h1>
+      <Suspense fallback={<p>Загрузка списка...</p>}>
+        <VacanciesList />
+      </Suspense>
+    </div>
+  );
 }

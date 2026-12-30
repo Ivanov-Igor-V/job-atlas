@@ -1,0 +1,19 @@
+import { JobPage } from "@/types/api";
+
+export default async function VacanciesList() {
+  const res = await fetch(`${process.env.API_URL}/api/jobs/`);
+  if (!res.ok) throw new Error("Ошибка загрузки");
+  const vacancies: JobPage = await res.json();
+
+  if (vacancies.results.length === 0) return <p>Вакансии не найдены</p>;
+
+  return (
+    <>
+      <ul>
+        {vacancies.results.map((job) => (
+          <li key={job.id}>{job.title}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
