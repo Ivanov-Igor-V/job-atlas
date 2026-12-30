@@ -1,4 +1,5 @@
 {
+    "python.analysis.extraPaths": ["./backend"],
     "indentRainbow.maxLinesInFile": 0,
     "cSpell.words": ["remotive"],
     "cSpell.ignoreRegExpList": ["/[А-Яа-яЁё]+/g"],

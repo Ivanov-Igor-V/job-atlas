@@ -4,4 +4,12 @@ __pycache__/
 .ruff_cache/
 LEARNING_PLAN.md
 remotive_mapping.md
-PRACTICE_PLAN.local.mds
+PRACTICE_PLAN.local.md
+node_modules/
+dist/
+.vite/
+coverage/
+.env
+.env.*
+!.env.example
+*.sqlite3

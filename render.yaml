@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: job-atlas-mocks
+    runtime: python
+    plan: free
+    rootDir: mocks
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --threads 4 wsgi:application
+    healthCheckPath: /api/filters/

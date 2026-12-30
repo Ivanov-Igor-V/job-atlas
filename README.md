@@ -2,9 +2,12 @@
 
 A job aggregation website built as a learning project with Django and, later, React and TypeScript. It imports vacancies from documented public APIs and lets visitors search them in one place.
 
-## Project status
+## Repository layout
 
-Requirements stage. No application or import pipeline has been implemented yet. The existing GitHub repository is currently named `booking-app`; this README describes the new product direction.
+- `backend/` contains Django, including the jobs app and import commands.
+- `frontend/` is reserved for React and TypeScript. Git omits empty directories.
+- [mocks/](mocks/README.md) provides a standalone API for UI development.
+- [Deployment guide](docs/deployment.md) covers the mock API on Render.
 
 ## Goal
 
@@ -93,6 +96,20 @@ The author implements small tasks with clear acceptance criteria. Review covers 
 
 ## Running locally
 
+From the repository root in PowerShell with the virtual environment activated,
+run the Django and mock servers in separate terminals as needed.
+
+```powershell
+python -m pip install -r backend/requirements.txt
+python backend/manage.py runserver
+```
+
+```powershell
+python mocks/server.py
+```
+
+The local SQLite database and Python virtual environment stay in the repository root.
+
 ### Python editor tooling
 
 Open the repository folder in VS Code and install the recommended **Ruff**
@@ -101,7 +118,5 @@ required for editor checks. Python files are checked as you edit; saving with
 Ctrl+S formats code, applies safe lint fixes, and organizes imports. Remaining
 issues appear in the Problems panel (Ctrl+Shift+M).
 
-Rules are configured in `pyproject.toml`; workspace editor settings are in
+Rules are configured in `backend/pyproject.toml`; workspace editor settings are in
 `.vscode/settings.json`.
-
-Application code is not available yet. Verified setup instructions will be added with the first Django implementation.
