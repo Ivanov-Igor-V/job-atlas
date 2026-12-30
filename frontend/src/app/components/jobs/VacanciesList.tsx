@@ -1,4 +1,5 @@
 import { JobPage } from "@/types/api";
+import JobCard from "./JobCard";
 
 export default async function VacanciesList() {
   const res = await fetch(`${process.env.API_URL}/api/jobs/`);
@@ -11,7 +12,7 @@ export default async function VacanciesList() {
     <>
       <ul>
         {vacancies.results.map((job) => (
-          <li key={job.id}>{job.title}</li>
+          <li key={job.id}><JobCard job={job} /></li>
         ))}
       </ul>
     </>

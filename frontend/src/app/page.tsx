@@ -3,11 +3,11 @@ import VacanciesList from "./components/jobs/VacanciesList";
 
 export default function VacanciesPage() {
   return (
-    <div>
-      <h1>Вакансии</h1>
+    <>
+      <h1 className="text-[2.5rem] mb-3 text-center font-bold">Find your next job</h1>
       <Suspense fallback={<p>Загрузка списка...</p>}>
         <VacanciesList />
       </Suspense>
-    </div>
+    </>
   );
 }
