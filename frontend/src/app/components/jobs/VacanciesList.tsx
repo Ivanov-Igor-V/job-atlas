@@ -12,7 +12,7 @@ export default async function VacanciesList() {
     <>
       <ul>
         {vacancies.results.map((job) => (
-          <li key={job.id}><JobCard job={job} /></li>
+          <li className="mb-2" key={job.id}><JobCard job={job} /></li>
         ))}
       </ul>
     </>
