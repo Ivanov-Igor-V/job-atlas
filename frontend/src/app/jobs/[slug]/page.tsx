@@ -1,10 +1,7 @@
 import { Suspense } from "react";
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
 
-export default function Page({ params }: PageProps) {
+export default function Page({ params }: PageProps<'/jobs/[slug]'>) {
   return (
     <Suspense fallback={<p>Loading...</p>}>
       <JobDetails params={params} />
@@ -12,7 +9,7 @@ export default function Page({ params }: PageProps) {
   );
 }
 
-async function JobDetails({ params }: PageProps) {
+async function JobDetails({ params }:  Pick<PageProps<"/jobs/[slug]">, "params">) {
   const { slug } = await params;
 
   return <div>Job ID: {slug}</div>;

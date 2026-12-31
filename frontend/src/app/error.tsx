@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 interface ErrorProps {
   error: unknown;
   retry: () => void;
@@ -10,7 +11,7 @@ export default function ErrorFallback({ error, retry }: ErrorProps) {
         Не удалось загрузить вакансии:{" "}
         {error instanceof Error ? error.message : "Неизвестная ошибка"}
       </p>
-      <button type="button" onClick={retry}>Повторить</button>
+      <Button type="button" onClick={retry}>Повторить</Button>
     </div>
   );
 }
